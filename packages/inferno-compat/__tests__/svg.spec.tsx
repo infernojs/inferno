@@ -69,6 +69,21 @@ describe('svg', () => {
     expect(text.hasAttribute('fontVariant')).toBe(false);
   });
 
+  it('Should map zero valued svg attributes', () => {
+    render(
+      createElement('svg', null, [
+        createElement('path', { strokeWidth: 0, fillOpacity: 0 }),
+      ]),
+      container,
+    );
+
+    const path = container.firstChild!.firstChild as SVGPathElement;
+
+    expect(path.getAttribute('stroke-width')).toBe('0');
+    expect(path.getAttribute('fill-opacity')).toBe('0');
+    expect(path.hasAttribute('strokeWidth')).toBe(false);
+  });
+
   it('Should work with namespace svg attributes', () => {
     render(
       createElement('svg', null, [
