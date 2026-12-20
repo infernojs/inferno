@@ -123,8 +123,8 @@ export function isSelectedOption(type, props, selectValue, vNode): boolean {
   }
   const value = isNullOrUndef(props?.value)
     ? getOptionText(vNode)
-        .replace(/^[\t\n\f\r ]+|[\t\n\f\r ]+$/g, '')
         .replace(/[\t\n\f\r ]+/g, ' ')
+        .replace(/^ | $/g, '')
     : props.value;
 
   return (
