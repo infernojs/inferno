@@ -14,6 +14,7 @@ import {
   escapeText,
   getChildContext,
   getChildSelectValue,
+  getLeadingNewline,
   getTextareaContent,
   isAttributeNameSafe,
   isEmptyFragment,
@@ -252,6 +253,7 @@ export class RenderStream extends Readable {
     }
 
     renderedString += `>`;
+    renderedString += getLeadingNewline(type, vNode, html);
     this.push(renderedString);
 
     if (isVoidElement) {
