@@ -186,7 +186,7 @@ const validLineInputs = {
 function normalizeGenericProps(props): void {
   for (const prop in props) {
     const mappedProp = InfernoCompatPropertyMap[prop];
-    if (mappedProp && props[prop] && mappedProp !== prop) {
+    if (mappedProp && mappedProp !== prop) {
       props[mappedProp] = props[prop];
       props[prop] = void 0;
     }
