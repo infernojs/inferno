@@ -302,6 +302,18 @@ describe('SSR Creation (JSX)', () => {
         '<select multiple><option selected>cat</option><option>bird</option><option selected>dog</option></select>',
     },
     {
+      description:
+        'should keep non-breaking spaces in the text value of an option without a value prop',
+      template: () => (
+        <select value={'1\u00A0000'}>
+          <option>100</option>
+          <option>{'1\u00A0000'}</option>
+        </select>
+      ),
+      result:
+        '<select value="1\u00A0000"><option>100</option><option selected>1\u00A0000</option></select>',
+    },
+    {
       description: 'should prefer the select value to its defaultValue',
       template: () => (
         <select value="cat" defaultValue="dog">
