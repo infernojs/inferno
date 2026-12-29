@@ -91,6 +91,35 @@ export function getTextareaContent(props): string | undefined {
   return isNullOrUndef(value) ? undefined : escapeText(String(value));
 }
 
+// Components are not rendered here, so a newline coming from one is not seen
+function getFirstText(vNode: VNode): string {
+  const children = vNode.children as any;
+  const flags = vNode.flags;
+
+  if ((flags & (VNodeFlags.Text | VNodeFlags.HasTextChildren)) !== 0) {
+    return String(children);
+  }
+  if ((flags & VNodeFlags.HasVNodeChildren) !== 0) {
+    return getFirstText(children);
+  }
+  if ((flags & VNodeFlags.MultipleChildren) !== 0 && children.length > 0) {
+    return getFirstText(children[0]);
+  }
+  return '';
+}
+
+// The HTML parser drops a newline that directly follows <textarea> or <pre>,
+// so content that starts with one needs another in front of it
+export function getLeadingNewline(type, vNode: VNode, html): string {
+  if (type !== 'textarea' && type !== 'pre') {
+    return '';
+  }
+  const content = html ? String(html) : getFirstText(vNode);
+
+  // CR is read as LF by the parser
+  return content[0] === '\n' || content[0] === '\r' ? '\n' : '';
+}
+
 // Without a value prop the option has its text as the value (whitespace collapsed), as in the browser
 function getOptionText(vNode: VNode): string {
   const children = vNode.children as any;

@@ -17,6 +17,7 @@ import {
   escapeText,
   getChildContext,
   getChildSelectValue,
+  getLeadingNewline,
   getTextareaContent,
   isAttributeNameSafe,
   isEmptyFragment,
@@ -289,6 +290,7 @@ export class RenderQueueStream extends Readable {
         renderedString += ` selected`;
       }
       renderedString += `>`;
+      renderedString += getLeadingNewline(type, vNode, html);
 
       // Voided element, push directly to queue
       if (isVoidElement) {

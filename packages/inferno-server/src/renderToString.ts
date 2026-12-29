@@ -16,6 +16,7 @@ import {
   escapeText,
   getChildContext,
   getChildSelectValue,
+  getLeadingNewline,
   getTextareaContent,
   isAttributeNameSafe,
   isEmptyFragment,
@@ -170,6 +171,7 @@ function renderVNodeToString(vNode, context, selectValue?: unknown): string {
       renderedString += `>`;
     } else {
       renderedString += `>`;
+      renderedString += getLeadingNewline(type, vNode, html);
       const childSelectValue = getChildSelectValue(type, props, selectValue);
 
       // The html wins over children, as on the client
