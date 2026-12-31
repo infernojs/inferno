@@ -127,9 +127,15 @@ export function isSelectedOption(type, props, selectValue, vNode): boolean {
         .replace(/^ | $/g, '')
     : props.value;
 
+  // Option and select values may be numbers, but the DOM compares them as strings
+  const matches = (candidate: unknown): boolean =>
+    value === candidate ||
+    ((isString(value) || isNumber(value)) &&
+      (isString(candidate) || isNumber(candidate)) &&
+      String(value) === String(candidate));
+
   return (
-    value === selectValue ||
-    (isArray(selectValue) && selectValue.includes(value))
+    matches(selectValue) || (isArray(selectValue) && selectValue.some(matches))
   );
 }
 

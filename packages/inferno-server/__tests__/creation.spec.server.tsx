@@ -314,6 +314,31 @@ describe('SSR Creation (JSX)', () => {
         '<select value="1\u00A0000"><option>100</option><option selected>1\u00A0000</option></select>',
     },
     {
+      description:
+        'should select an option when the select value is a number and the option value is a string',
+      template: () => (
+        <select value={2}>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+        </select>
+      ),
+      result:
+        '<select value="2"><option value="1">One</option><option value="2" selected>Two</option></select>',
+    },
+    {
+      description:
+        'should select options when a multiple select mixes number and string values',
+      template: () => (
+        <select multiple value={[1, '3']}>
+          <option value="1">One</option>
+          <option value={2}>Two</option>
+          <option value={3}>Three</option>
+        </select>
+      ),
+      result:
+        '<select multiple><option value="1" selected>One</option><option value="2">Two</option><option value="3" selected>Three</option></select>',
+    },
+    {
       description: 'should prefer the select value to its defaultValue',
       template: () => (
         <select value="cat" defaultValue="dog">
